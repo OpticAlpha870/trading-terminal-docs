@@ -28,14 +28,17 @@ Live 1-minute candlestick data from a real-time crypto exchange feed. WebSocket,
 **Liquidation heatmap**
 Constructed from open perpetual futures positions and leverage tier data across major exchanges. Liquidation clusters are calculated at each price level based on estimated margin requirements per leverage tier.
 
-**Whale alerts**
-Large perpetual futures trades above a notional threshold, sourced from an on-chain/exchange whale-tracking feed in real time.
+**Whale alerts and cohorts**
+Large perpetual futures trades above a notional threshold appear in the Whales tab's Live Whale Tape in real time. The same tab groups large wallets into four cohorts (Mega Wallets, PnL Champions, Elite Wallets, Rising Stars) with their top positions, a Positions Leaderboard, and a per-address detail view.
 
 **Crypto Fear and Greed Index**
 Composite index combining price volatility, market momentum, social media volume, Bitcoin dominance, and Google Trends data. Updated hourly.
 
 **Bitcoin and Ethereum spot ETF flows**
 Daily net flow data for US spot BTC/ETH ETFs. Updates daily after market close.
+
+**Flow Score, spread grouping and concentration**
+Derived from the live options flow feed. Each print is scored and rolled up per ticker into the Flow Score leaderboard; multi-leg prints filled in the same second on one underlying are grouped into a single spread card. Volume z-scores compare today's options volume to the ticker's own 250-day history, and net-premium z-scores appear once enough daily sessions have been collected.
 
 **CVD and orderbook depth**
 Real-time exchange feed for BTC and ETH perpetuals. Cumulative Volume Delta calculated from individual trade aggressor-side data. Orderbook depth from the Level 2 feed.
@@ -64,30 +67,33 @@ Policy rates for the [Federal Reserve](https://www.federalreserve.gov/), [Europe
 Live US Treasury yields across the full maturity curve (1M through 30Y). Shows the 2Y-10Y spread directly and labels the curve shape (normal, flat, or inverted). Refreshes every 60 seconds during market hours.
 
 **FRED economic indicators**
-18 data series sourced directly from the [Federal Reserve Bank of St. Louis FRED API](https://fred.stlouisfed.org/). Each series updates on its official release schedule: monthly for most inflation and labor data, quarterly for GDP. The terminal pulls the latest available value on each release date automatically.
+18 data series sourced directly from the [Federal Reserve Bank of St. Louis FRED API](https://fred.stlouisfed.org/). Each series updates on its official release schedule: daily for rates and credit spreads, weekly for claims and Fed balance-sheet data, monthly for most inflation and labor data, quarterly for GDP. The terminal pulls the latest available value on each release date automatically.
 
 The 18 series covered:
 
 | Series | Group | Frequency |
 |---|---|---|
-| Real GDP | Growth | Quarterly |
-| Industrial Production | Growth | Monthly |
-| Retail Sales | Growth | Monthly |
-| Housing Starts | Growth | Monthly |
-| CPI (All items) | Inflation | Monthly |
-| Core CPI | Inflation | Monthly |
-| PCE | Inflation | Monthly |
-| Core PCE | Inflation | Monthly |
-| Unemployment Rate | Labor | Monthly |
-| Nonfarm Payrolls | Labor | Monthly |
-| Initial Jobless Claims | Labor | Weekly |
-| Labor Force Participation | Labor | Monthly |
-| Fed Funds Rate | Rates | Per FOMC meeting |
-| 10Y Treasury | Rates | Daily |
-| 2Y Treasury | Rates | Daily |
-| Real Yield (10Y TIPS) | Rates | Daily |
-| M2 Money Supply | Policy | Monthly |
-| Federal Debt | Policy | Quarterly |
+| Real GDP | Growth & Output | Quarterly |
+| Industrial Production | Growth & Output | Monthly |
+| CPI Inflation | Inflation & Money | Monthly |
+| Core PCE | Inflation & Money | Monthly |
+| M2 Money Supply | Inflation & Money | Monthly |
+| 10Y Breakeven | Inflation & Money | Daily |
+| Unemployment | Labor Market | Monthly |
+| Payrolls | Labor Market | Monthly |
+| Jobless Claims | Labor Market | Weekly |
+| 10Y Yield | Rates & Credit | Daily |
+| 2Y Yield | Rates & Credit | Daily |
+| Fed Funds Rate | Rates & Credit | Monthly |
+| Yield Curve (10Y minus 3M) | Rates & Credit | Daily |
+| HY Credit Spread | Rates & Credit | Daily |
+| Fed Assets | Policy & Sentiment | Weekly |
+| Reverse Repo | Policy & Sentiment | Daily |
+| Financial Stress | Policy & Sentiment | Weekly |
+| Consumer Sentiment | Policy & Sentiment | Monthly |
+
+**Yield curve shape**
+The 2s10s and 3m10y spreads and the curve snapshots at one week and one month ago are computed from the same official Treasury yield series as the yield curve above. No extra feed.
 
 **FOMC rate probabilities**
 Derived from Fed Funds futures pricing. Updates continuously during market hours as futures prices move.
@@ -97,16 +103,25 @@ Derived from Fed Funds futures pricing. Updates continuously during market hours
 ## Equities
 
 **Index prices**
-Live 1-minute candlestick data for SPY, QQQ, and DIA. VIX spot level updated approximately every 60 seconds.
+Live index data for SPY, QQQ, DIA and IWM. VIX spot level updated approximately every 60 seconds.
 
-**Market movers**
-Top gainers, losers, gap ups, and gap downs. Updates continuously during market hours.
+**Market movers, Hot List and Unusual Volume**
+Top gainers, losers, gap ups, and gap downs by session (pre, regular, post, overnight), a Hot List ranked from trade activity, search interest and news attention, and Unusual Volume re-ranked by relative volume. Updates continuously during market hours.
 
 **Analyst ratings**
 Live upgrades, downgrades, and consensus data. Rating changes surface within minutes of publication.
 
-**Earnings calendar**
-Upcoming earnings dates and EPS estimates. Updates daily.
+**Earnings implied vs history**
+The options-implied earnings move comes from the earnings options screener. It is compared with the median absolute post-earnings move from the terminal's own stored earnings history, and the beat rate comes from the same stored history.
+
+**Earnings calendar and call summaries**
+Upcoming earnings dates and EPS estimates. Updates daily. Call summaries are fetched on demand per ticker and cover the latest call plus about three earlier quarters.
+
+**Analyst Target Map**
+Each analyst's latest target and track-record rank, plus an options-implied one-year price range and the implied odds of closing above the median target, computed from implied volatility. Shown when a ticker has at least six recent targets.
+
+**Deep Dive report**
+The PDF is rendered from the live Deep Dive views for the ticker and cached for four hours.
 
 ---
 
@@ -130,6 +145,17 @@ WallStreetBets mention counts and momentum. Short squeeze watchlist combines men
 
 **Kalshi prediction markets**
 Implied probability, order book depth, capital velocity, and term structure sourced directly from Kalshi's public REST API for top finance-relevant series (Fed decisions, CPI, BTC price bands, NFP, GDP, and more). No API key required on Kalshi's end for public market data. Polled roughly every 5 minutes; sparklines built from 24-hour hourly candlesticks.
+
+## Cross-asset stress
+
+**Cross-Asset Vol score**
+A single 0-100 stress score built from 18 markets across equities, rates, FX, commodities and crypto. Each market is ranked against its own last 12 months, so the score reads as "how stretched is this market relative to normal for that market." The score, timeline, flags and matrix are computed server-side from market price history and published as one payload.
+
+---
+
+## Public data snapshots
+
+Delayed, no-login snapshots of selected terminal datasets are published at [opticalpha.net/data](https://opticalpha.net/data). Each page has a Markdown twin (`/data/<slug>.md`) and a JSON twin (`/data/<slug>.json`) built from the same figures, so people, scripts and AI assistants can read or cite them. Current pages cover the US yield curve, earnings implied moves, analyst rating changes, prediction market odds, crypto funding and open interest, options sector flow, and CFTC positioning. An index for AI agents is at [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt).
 
 ---
 

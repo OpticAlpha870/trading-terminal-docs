@@ -62,7 +62,7 @@ The carry trade involves borrowing in a low-interest-rate currency and buying a 
 ## Macro
 
 **What macro indicators does the terminal track?**
-The terminal tracks 18 [FRED](https://fred.stlouisfed.org/) economic series across five groups: Growth (GDP, Industrial Production, Retail Sales, Housing Starts), Inflation (CPI, Core CPI, PCE, Core PCE), Labor (Unemployment Rate, Nonfarm Payrolls, Jobless Claims, Participation Rate), Rates (Fed Funds Rate, 10Y Treasury, 2Y Treasury, Real Yield), and Policy (M2 Money Supply, Federal Debt). Each series shows current value, prior value, direction, and a sparkline.
+The terminal tracks 18 [FRED](https://fred.stlouisfed.org/) economic series across five groups: Growth & Output (Real GDP, Industrial Production), Inflation & Money (CPI Inflation, Core PCE, M2 Money Supply, 10Y Breakeven), Labor Market (Unemployment, Payrolls, Jobless Claims), Rates & Credit (10Y Yield, 2Y Yield, Fed Funds Rate, Yield Curve, HY Credit Spread), and Policy & Sentiment (Fed Assets, Reverse Repo, Financial Stress, Consumer Sentiment). Each series shows current value, prior value, direction, and a sparkline.
 
 **How do I use the yield curve in the terminal?**
 The terminal shows the live US Treasury yield curve refreshing every 60 seconds. Watch the shape: a normal upward slope is healthy. A flat curve signals uncertainty. An inverted curve (2Y above 10Y) has preceded every US recession since 1955 with a 12-18 month lead time. The 2Y-10Y spread is the most watched measure. The terminal shows the 2Y-10Y spread directly and labels the curve shape (normal, flat, or inverted).
@@ -88,19 +88,22 @@ Under the [STOCK Act](https://www.congress.gov/bill/112th-congress/senate-bill/2
 ## Terminal
 
 **What asset classes does OpticAlpha cover?**
-The terminal covers six asset classes across 20+ channels: equities (live index pricing, market movers, analyst ratings, 13F ownership crowding via Capital Network), crypto (liquidation maps, whale alerts, fear and greed, ETF flows, orderflow, perpetual futures funding and open interest, whale-wallet cohorts, corporate treasury holdings), forex (7 major pairs, CFTC COT positioning, central bank rates), options (unusual flow, GEX dealer positioning, gamma squeeze radar), macro (full yield curve, 18 FRED indicators, FOMC rate probabilities, economic calendar), and Kalshi prediction markets (implied probability, order book depth, term structure). Filings and research are also included: congressional trades, insider Form 4s, 13F institutional holdings, and social sentiment. News channel provides market headlines, economic calendar, and FedWatch probabilities.
+The terminal covers six asset classes across 17 tabs in 6 groups (Global, Equities, Stock, Options, Crypto, Alt Data): equities (live index pricing, market movers, earnings implied-vs-historical moves, analyst ratings, 13F ownership and crowding), crypto (liquidation maps, fear and greed, ETF flows, corporate BTC holdings, and a Perps tab with funding, open interest, basis, orderflow and CVD, plus a Whales tab for large wallets), forex (7 major pairs, CFTC COT positioning, central bank rates), options (unusual flow, GEX dealer positioning, gamma squeeze radar), macro (yield curve and 2s10s/3m10y curve shape, 18 FRED indicators, FOMC rate probabilities, economic calendar, a cross-asset stress score), and Kalshi prediction markets (implied probability, order book depth, term structure). Insiders & Congress (congressional trades, insider Form 4s), 13F institutional holdings, and social sentiment are also included, and a Deep Dive workspace opens full per-ticker research, analyst, options, earnings and ownership views for any symbol you search. The News tab provides market headlines and FedWatch probabilities.
 
 **Does OpticAlpha have prediction markets?**
-Yes. The Predictions channel tracks Kalshi markets for Fed rate decisions, CPI prints, BTC price bands, NFP, GDP, and other finance-relevant events: implied probability, order book depth, capital velocity, and term structure across resolution dates. Data polls roughly every 5 minutes.
+Yes. The Predictions tab tracks Kalshi markets for Fed rate decisions, CPI prints, BTC price bands, NFP, GDP, and other finance-relevant events: implied probability, order book depth, capital velocity, and term structure across resolution dates. Data polls roughly every 5 minutes.
 
 **How is OpticAlpha different from Unusual Whales or SpotGamma?**
 Unusual Whales focuses on options flow and dark pools with no forex, macro, or crypto market structure coverage. SpotGamma focuses on GEX and dealer positioning for equities only. OpticAlpha covers all of it in one workspace at $10.50/month on the annual plan, versus $50/month for Unusual Whales and $99/month for SpotGamma. See the full [platform comparison](channel-comparison).
 
 **Does the terminal work on mobile?**
-Yes. The terminal is responsive down to mobile-width browsers — every channel is built and verified at desktop, tablet, and mobile breakpoints. A wider screen still fits more channels on-screen at once simply because there's more room, but mobile isn't a degraded fallback.
+Yes. The terminal is responsive down to mobile-width browsers — every tab is built and verified at desktop, tablet, and mobile breakpoints. On phones the sidebar becomes a bottom bar of the six groups. A wider screen still fits more on-screen at once simply because there's more room, but mobile isn't a degraded fallback.
 
 **What is the data latency?**
 Most channels use live WebSocket feeds that push data as it arrives. Crypto prices, FX spot rates, options flow, and crypto liquidations are real-time. Index prices update on 1-minute candles. Macro indicators update on their official release schedules. Insider filings and congressional disclosures reflect [SEC](https://www.sec.gov/edgar) processing time.
+
+**Is any OpticAlpha data available without logging in?**
+Yes. Delayed snapshots of selected datasets (yield curve, earnings implied moves, analyst rating changes, prediction market odds, crypto funding and open interest, options sector flow, CFTC positioning) are public at [opticalpha.net/data](https://opticalpha.net/data). Every page also comes as Markdown and JSON for tools and AI assistants. The live terminal needs a free trial or subscription.
 
 ---
 

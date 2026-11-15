@@ -6,7 +6,7 @@ description: OpticAlpha vs Unusual Whales, SpotGamma, GEXStream, Tradytics, and 
 
 # Platform comparison
 
-OpticAlpha vs the most common alternatives. Prices verified August 2026; check each platform's current pricing page for the latest rates.
+OpticAlpha vs the most common alternatives. Prices were re-checked in November 2026: Koyfin and Tradytics against their own pricing pages, and Unusual Whales ($50) and SpotGamma ($99) monthly entry prices against the figures Tradytics lists for them on its comparison page (checked 5 November 2026). GEXStream and Nansen were last verified in August 2026 and may have changed; check each platform's current pricing page.
 
 ---
 
@@ -18,8 +18,8 @@ OpticAlpha vs the most common alternatives. Prices verified August 2026; check e
 | Unusual Whales | $50.00 | $42.00/mo | Options flow, dark pools, congressional trades |
 | SpotGamma | $99.00 | — | GEX, dealer positioning (equities only) |
 | GEXStream | $49.50 | $39.50/mo | GEX, dealer positioning (equities only) |
-| Tradytics | $69.00 | — | Options flow, AI signals |
-| Koyfin | $79.00 | $49.00/mo | Macro, equities fundamentals |
+| Tradytics | $39.00 Plus ($69.00 Pro) | $25.00/mo Plus, $42.00/mo Pro (billed yearly) | Options flow, dark pools, dealer gamma, AI analyst |
+| Koyfin | $49.00 Plus | $39.00/mo Plus ($79.00/mo Premium) | Macro, equities fundamentals |
 | Nansen | $69.00 | $49.00/mo | Crypto on-chain |
 
 ---
@@ -30,7 +30,7 @@ OpticAlpha vs the most common alternatives. Prices verified August 2026; check e
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Options** | | | | | | |
 | Real-time options flow | ✓ | ✓ | — | — | ✓ | — |
-| GEX by strike | ✓ | — | ✓ | ✓ | — | — |
+| GEX / dealer gamma | ✓ | — | ✓ | ✓ | ✓ | — |
 | Max pain | ✓ | ✓ | ✓ | ✓ | — | — |
 | Gamma squeeze radar | ✓ | — | — | — | — | — |
 | DEX (delta exposure) | ✓ | — | ✓ | — | — | — |
@@ -51,7 +51,7 @@ OpticAlpha vs the most common alternatives. Prices verified August 2026; check e
 | FRED indicators (18) | ✓ | — | — | — | — | ✓ |
 | FOMC rate probabilities | ✓ | ✓ | — | — | — | ✓ |
 | Economic calendar | ✓ | ✓ | — | — | — | ✓ |
-| **Filings** | | | | | | |
+| **Filings & ownership** | | | | | | |
 | Congressional trades | ✓ | ✓ | — | — | — | — |
 | Insider Form 4 (SEC direct) | ✓ | ✓ | — | — | — | — |
 | 13F institutional holdings | ✓ | ✓ | — | — | — | — |
@@ -86,7 +86,7 @@ GEXStream is the most direct GEX competitor on price, starting at $39.50/month o
 
 ### OpticAlpha vs Koyfin
 
-Koyfin is a macro and fundamentals platform aimed at analysts and portfolio managers. Strong yield curve coverage, FRED data, and company fundamentals. No options flow, no GEX, no crypto market structure, no forex COT positioning, no filings. Different primary use case: fundamental research rather than active trading. Starting at $49/month on annual.
+Koyfin is a macro and fundamentals platform aimed at analysts and portfolio managers. Strong yield curve coverage, FRED data, and company fundamentals. No options flow, no GEX, no crypto market structure, no forex COT positioning, no filings. Different primary use case: fundamental research rather than active trading. Plus starts at $39/month on annual billing.
 
 ---
 
@@ -110,4 +110,4 @@ For GEX and dealer-positioning specifically, SpotGamma and GEXStream are the clo
 
 *Full terminal: [opticalpha.net/terminal](https://opticalpha.net/terminal). 14-day free trial, no credit card required.*
 
-*Pricing data last verified August 2026. Check each platform's pricing page for current rates.*
+*Pricing re-checked November 2026 for Koyfin, Tradytics, Unusual Whales and SpotGamma; GEXStream and Nansen last verified August 2026. Check each platform's pricing page for current rates.*
