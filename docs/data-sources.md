@@ -43,6 +43,15 @@ Derived from the live options flow feed. Each print is scored and rolled up per 
 **CVD and orderbook depth**
 Real-time exchange feed for BTC and ETH perpetuals. Cumulative Volume Delta calculated from individual trade aggressor-side data. Orderbook depth from the Level 2 feed.
 
+**Orderflow Flow view**
+Derived from the same perpetual trade tape and 5-minute open-interest history. Open-interest decomposition, price impact, volume profile and size buckets are computed from those inputs. Anonymous trades carry no wallet, so the verdict uses trade-level tests only.
+
+**Funding persistence and cross-venue carry**
+Settled funding history from the public market data of the major perpetual futures exchanges (no keys). Recomputed every 30 minutes, since funding settles every one to eight hours.
+
+**Crypto regime and context**
+Rule-based regime verdicts for BTC and ETH, built from nine drivers in live price, derivatives, ETF, stablecoin, Fear and Greed and Fed balance-sheet data already used elsewhere in the terminal. Cross-asset correlation uses daily returns. Recomputed every five minutes from cached history, with the history itself refreshed every six hours.
+
 ---
 
 ## Forex
@@ -93,7 +102,10 @@ The 18 series covered:
 | Consumer Sentiment | Policy & Sentiment | Monthly |
 
 **Yield curve shape**
-The 2s10s and 3m10y spreads and the curve snapshots at one week and one month ago are computed from the same official Treasury yield series as the yield curve above. No extra feed.
+The Curve view's 2s10s and 3m10y spreads, and the curve snapshots at one week and one month ago, are built from daily US Treasury yields. Data is refreshed every six hours. Tenors the daily feed does not return are filled from the same official series used for the FRED indicators above.
+
+**US funding conditions**
+Overnight funding rates (SOFR and repo), reserve balances and the funding tightness history, from official Federal Reserve data. Refreshed every six hours; the rate corridor and stress gauges are computed from the same series.
 
 **FOMC rate probabilities**
 Derived from Fed Funds futures pricing. Updates continuously during market hours as futures prices move.
@@ -122,6 +134,9 @@ Each analyst's latest target and track-record rank, plus an options-implied one-
 
 **Deep Dive report**
 The PDF is rendered from the live Deep Dive views for the ticker and cached for four hours.
+
+**ETF holdings and fair value**
+Daily fund weights from a fund-data provider, with the latest public SEC N-PORT filing as the fallback for funds that provider does not cover (for example commodity trusts). Fair value is the model value of the fund's holdings compared with its price; the verdict is built from those same figures. ETF ownership comes from the same SEC 13F filings as the Ownership tab.
 
 ---
 
@@ -155,7 +170,18 @@ A single 0-100 stress score built from 18 markets across equities, rates, FX, co
 
 ## Public data snapshots
 
-Delayed, no-login snapshots of selected terminal datasets are published at [opticalpha.net/data](https://opticalpha.net/data). Each page has a Markdown twin (`/data/<slug>.md`) and a JSON twin (`/data/<slug>.json`) built from the same figures, so people, scripts and AI assistants can read or cite them. Current pages cover the US yield curve, earnings implied moves, analyst rating changes, prediction market odds, crypto funding and open interest, options sector flow, and CFTC positioning. An index for AI agents is at [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt).
+Delayed, no-login snapshots of selected terminal datasets are published at [opticalpha.net/data](https://opticalpha.net/data). Each page has a Markdown twin (`/data/<slug>.md`) and a JSON twin (`/data/<slug>.json`) built from the same figures, so people, scripts and AI assistants can read or cite them. Current pages cover the US yield curve, Treasury yield spreads, US funding conditions, earnings implied moves, analyst rating changes, prediction market odds, crypto funding and open interest, options sector flow, and CFTC positioning. An index for AI agents is at [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt).
+
+### MCP server for AI agents
+
+The same snapshots are available as tools on a free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server. It needs no account or API key.
+
+- **Endpoint:** `https://mcp.opticalpha.net/mcp` (streamable HTTP, stateless JSON-RPC, no authentication)
+- **Tools:** `list_datasets` returns each dataset's slug and one-line description. `get_dataset` takes a `slug` and an optional `format` (`json`, the default, or `markdown`) and returns the figures with their "as of" time, licence and citation.
+- **Limits:** 60 requests per minute per IP. Each call reads the public `/data` snapshot, which is cached at the edge, so the terminal itself is not loaded by agents.
+- **Discovery:** the server card is at [opticalpha.net/.well-known/mcp/server-card.json](https://opticalpha.net/.well-known/mcp/server-card.json).
+
+The data is delayed and truncated, as on the public pages. It is not a live feed and it is not investment advice.
 
 ---
 

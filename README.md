@@ -29,7 +29,7 @@ Each tab has a feature page with screenshots and a recorded walkthrough at [opti
 
 ### Rates & FX
 
-Three sub-views.
+Four sub-views.
 
 - **Rates & Macro:** the live US yield curve with a Treasury maturity ladder (1M to 30Y), and 18 FRED indicators across five groups. Each series shows current value, previous value, direction, and a sparkline.
   - **Growth & Output:** Real GDP, Industrial Production
@@ -37,7 +37,8 @@ Three sub-views.
   - **Labor Market:** Unemployment, Payrolls, Jobless Claims
   - **Rates & Credit:** 10Y Yield, 2Y Yield, Fed Funds Rate, Yield Curve, HY Credit Spread
   - **Policy & Sentiment:** Fed Assets, Reverse Repo, Financial Stress, Consumer Sentiment
-- **Curve:** the 2s10s and 3m10y spreads over about 50 sessions with inverted periods shaded, and today's curve against one week and one month ago. Built from daily closes, so it runs one day behind.
+- **Curve:** the 2s10s and 3m10y spreads over about a year of daily sessions with inverted periods shaded, and today's curve against one week and one month ago. Built from daily US Treasury yields, so it runs one day behind.
+- **Funding:** US funding market conditions (SOFR, repo, reserves) with a funding tightness chart over one year, a rate corridor view and stress gauges.
 - **FX:** live spot rates for 7 pairs (EURUSD, USDJPY, GBPUSD, USDCAD, AUDUSD, USDCHF, NZDUSD) with a 30-day correlation matrix, 14-day ATR volatility in pips; CFTC COT non-commercial net positioning; central bank policy rates with rate history; and an economic calendar for the 8 FX-relevant currencies.
 
 **Key concepts:**
@@ -138,7 +139,7 @@ A per-ticker workspace, opened by searching any symbol from any tab. Five sub-vi
 - **Options:** on-demand GEX (gamma exposure) analysis: **Price & Gamma Positioning** (candles with strike-aligned GEX, DEX and open-interest panels and key levels such as call wall, put wall and zero gamma), a **Gamma Squeeze** radar, an **IV Profile**, and **Expiration %**.
 - **Earnings:** an earnings strip with every past post-earnings move against the options-implied band for the next report (implied move, median realized move, ratio, drift after a beat, beat rate), "bet vs result" rows for each past report, and the AI call summary with a quarter selector.
 - **Ownership:** a verdict band with headline tiles, one "Who moved it" table (current conviction holders and the quarter's largest moves per fund), top-fund activity, "held alongside" chips (same funds, similar size), and an ownership network graph.
-- **ETFs:** a fund gets its own set: **Overview** (price with 50/200-day averages, returns, contributors, earnings inside the fund, IV vs HV), **Holdings** (from the latest public SEC N-PORT filing, so quarterly and lagged, with a treemap, concentration, sector and country exposure), **Options**, and **Ownership**.
+- **ETFs:** a fund gets its own set: **Overview** (a "Fund read" verdict first, then price with 50/200-day averages, returns, contributors, earnings inside the fund, IV vs HV, and price against the model fair value of what the fund holds), **Holdings** (daily fund weights, with the latest public SEC N-PORT filing as the fallback for funds without them; a verdict, a treemap, concentration, sector and country exposure), **Options**, and **Ownership** (the 13F institutions holding the fund, and whether they are adding or leaving, laid out like the stock Ownership view).
 
 **Key concepts:**
 - **GEX zero line:** the boundary between low-vol (dealers long gamma, absorb moves) and high-vol (dealers short gamma, amplify moves) regimes.
@@ -181,7 +182,7 @@ Three sub-views.
 
 ### Crypto
 
-Three sub-views: **Market**, **ETF Flows**, **Corporate BTC Holdings**. The Market view has BTC and ETH live prices, a Crypto Fear & Greed gauge, summary tiles for total open interest, OI-weighted funding, BTC + ETH liquidations and ETF net flow, liquidation maps (forced-liquidation clusters by price level and leverage tier), perp breadth, and a BTC positioning verdict. ETF Flows shows Bitcoin spot ETF daily flows; Corporate BTC Holdings tracks treasury holdings.
+Four sub-views: **Market**, **ETF Flows**, **Corporate BTC Holdings**, **Context**. The Market view has BTC and ETH live prices, a Crypto Fear & Greed gauge, summary tiles for total open interest, OI-weighted funding, BTC + ETH liquidations and ETF net flow, liquidation maps (forced-liquidation clusters by price level and leverage tier), perp breadth, and a rule-based regime verdict for BTC and ETH (a score from nine drivers, with no price targets or probabilities). ETF Flows shows Bitcoin spot ETF daily flows with a written read on the streak and 30-day net; Corporate BTC Holdings tracks treasury holdings. Context covers cross-asset correlation, liquidity, Fear & Greed statistics and the ETH/BTC ratio.
 
 **Key concept:** on the liquidation heatmap, large clusters act as price magnets, not just risk zones.
 
@@ -194,8 +195,8 @@ Three sub-views: **Market**, **ETF Flows**, **Corporate BTC Holdings**. The Mark
 Three sub-views.
 
 - **Regime:** a positioning scatter of every perp: 24-hour open-interest change against 24-hour price change, coloured by funding rate. It shows which coins are being built up or unwound, and whether longs or shorts are paying to hold.
-- **Derivatives:** funding extremes and a full perp universe table (funding, open interest, basis) across roughly 230 perpetual futures markets, with a detail view per coin.
-- **Orderflow:** per coin (BTC and ETH), a verdict, a liquidity heatmap, cumulative volume delta (CVD) with volume, and book & walls (top 20 levels). Alert chips flag DOM imbalance, large resting walls, thinning liquidity, block prints, volume spikes, liquidations of $250K+ (BTC) or $100K+ (ETH), and liquidation cascades.
+- **Derivatives:** **Funding & Carry** for BTC and ETH (how persistent funding has been over 30 days per venue, and the ranked cross-venue carry pairs across the major perpetual futures exchanges, with a verdict), then funding extremes and a full perp universe table (funding, open interest, basis) across roughly 230 perpetual futures markets. Each perp's detail view carries a read tagged Crowded, Squeeze risk, Leverage building or Quiet, for the 60 largest contracts by open interest.
+- **Orderflow:** per coin (BTC and ETH), a Tape or Flow view (the toggle is remembered). **Tape** shows a verdict, a liquidity heatmap, cumulative volume delta (CVD) with volume, and book & walls (top 20 levels). Alert chips flag DOM imbalance, large resting walls, thinning liquidity, block prints, volume spikes, liquidations of $250K+ (BTC) or $100K+ (ETH), and liquidation cascades. **Flow** shows a size verdict from four trade-level tests, open-interest decomposition, price impact, a volume profile, trade size buckets and liquidation stress (read at a 2% move against estimated market-wide volume).
 
 **Key concept:** **CVD** is a running total of buy volume minus sell volume. Rising CVD confirms aggressive buying; divergence between price and CVD signals exhaustion.
 
@@ -254,6 +255,9 @@ Two sub-views. **Attention vs price** plots the 40 most-mentioned tickers by men
 | Index prices | 1-minute candles |
 | VIX | ~60 seconds |
 | Yield curve | ~60 seconds |
+| Crypto regime and context | ~5-minute recompute (history refreshed every 6 hours) |
+| Cross-venue funding carry | ~30-minute poll |
+| Treasury curve and funding conditions (Curve, Funding) | Daily data, polled every 6 hours |
 | Options screeners (0DTE/premium/earnings) | ~10-minute poll |
 | Analyst ratings | ~4-hour poll |
 | Fear & Greed | Hourly |
@@ -273,6 +277,8 @@ Two sub-views. **Attention vs price** plots the 40 most-mentioned tickers by men
 
 - Terminal: [opticalpha.net/terminal](https://opticalpha.net/terminal)
 - Features: [opticalpha.net/features](https://opticalpha.net/features)
+- Public data: [opticalpha.net/data](https://opticalpha.net/data) (delayed snapshots, with Markdown and JSON twins)
+- MCP server for AI agents: `https://mcp.opticalpha.net/mcp` (free, keyless, read-only; see [data sources](docs/data-sources.md#public-data-snapshots))
 - Blog: [opticalpha.net/blog](https://opticalpha.net/blog)
 - Videos: [opticalpha.net/videos](https://opticalpha.net/videos) (narrated terminal walkthroughs with chapters and transcripts)
 - X: [@OpticAlphaNet](https://x.com/OpticAlphaNet)
