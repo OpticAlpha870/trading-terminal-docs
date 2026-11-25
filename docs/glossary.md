@@ -163,7 +163,7 @@ A measure of how fast money is rotating through a prediction market. High veloci
 ## Terminal-specific
 
 **WebSocket feed**
-A persistent connection between the terminal and the data server that pushes new data as it arrives, without the client needing to request it. Most real-time channels in the terminal use WebSockets. Contrasts with polling, where the client requests data on a fixed interval.
+A persistent connection between the terminal and the data server that pushes new data as it arrives, without the client needing to request it. Most real-time channels in the terminal use WebSockets; polled channels are batched on the server and then pushed the same way. Contrasts with polling, where the client requests data on a fixed interval.
 
 **Channel**
 One of the distinct live data streams behind the OpticAlpha terminal's 17 tabs. Each channel has its own cards, its own data source, and its own update frequency; some tabs combine several channels.

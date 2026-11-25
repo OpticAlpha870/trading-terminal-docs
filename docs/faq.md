@@ -26,7 +26,7 @@ A gamma squeeze happens when dealers who are short gamma are forced to buy the u
 Large put buying can be bullish if it is being used as a hedge by institutions that are long the underlying. A fund with a large long equity position buying puts is protecting downside, not betting on a decline. The directionality of flow depends on context: sweep vs block, whether it is opening or closing, and the relationship between strike, expiry, and current price.
 
 **How often does the options flow feed update?**
-The unusual options flow feed updates in real time via WebSocket as new prints arrive. There is no polling delay. Large prints surface within seconds of execution.
+The unusual options flow feed is ingested about every 5 minutes, then pushed to your terminal over the WebSocket as soon as new prints are found. It is near-real-time, not tick-by-tick: a large print appears within a few minutes of execution.
 
 ---
 
@@ -100,7 +100,7 @@ Unusual Whales focuses on options flow and dark pools with no forex, macro, or c
 Yes. The terminal is responsive down to mobile-width browsers — every tab is built and verified at desktop, tablet, and mobile breakpoints. On phones the sidebar becomes a bottom bar of the six groups. A wider screen still fits more on-screen at once simply because there's more room, but mobile isn't a degraded fallback.
 
 **What is the data latency?**
-Most channels use live WebSocket feeds that push data as it arrives. Crypto prices, FX spot rates, options flow, and crypto liquidations are real-time. Index prices update on 1-minute candles. Macro indicators update on their official release schedules. Insider filings and congressional disclosures reflect [SEC](https://www.sec.gov/edgar) processing time.
+Most channels use live WebSocket feeds that push data as it arrives. Crypto prices, FX spot rates and crypto liquidations are real-time. Options flow, screeners, breadth and movers are polled about every 5 minutes, and crypto derivatives and orderflow every 10 to 30 seconds. Index prices update on 1-minute candles. Macro indicators update on their official release schedules. Insider filings and congressional disclosures reflect [SEC](https://www.sec.gov/edgar) processing time.
 
 **Is any OpticAlpha data available without logging in?**
 Yes. Delayed snapshots of selected datasets (yield curve, Treasury yield spreads, US funding conditions, earnings implied moves, analyst rating changes, prediction market odds, crypto funding and open interest, options sector flow, CFTC positioning) are public at [opticalpha.net/data](https://opticalpha.net/data). Every page also comes as Markdown and JSON for tools and AI assistants. AI agents can also read them through a free, keyless MCP server at `https://mcp.opticalpha.net/mcp`. The live terminal needs a free trial or subscription.

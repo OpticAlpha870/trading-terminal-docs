@@ -165,7 +165,7 @@ Market-wide aggregate options picture, top to bottom: an Options Pulse (30-day c
 
 Three sub-views.
 
-- **Flow & Scores:** the real-time unusual options flow feed (sweeps, blocks, whale prints) with premium, volume and open interest, a Flow Score leaderboard, and a By ticker view. Multi-leg spreads are grouped into one card. Search by ticker or company and sort by Newest or Largest.
+- **Flow & Scores:** the near-real-time unusual options flow feed, ingested about every 5 minutes (sweeps, blocks, whale prints) with premium, volume and open interest, a Flow Score leaderboard, and a By ticker view. Multi-leg spreads are grouped into one card. Search by ticker or company and sort by Newest or Largest.
 - **Concentration:** volume z-score against the ticker's own 250-day history, net-premium z-score once enough sessions have been collected, and an opening-vs-closing table.
 - **Screeners:** 0DTE contracts by volume and IV rank, premium-selling puts and calls by annualized return, and earnings plays.
 
@@ -196,7 +196,7 @@ Three sub-views.
 
 - **Regime:** a positioning scatter of every perp: 24-hour open-interest change against 24-hour price change, coloured by funding rate. It shows which coins are being built up or unwound, and whether longs or shorts are paying to hold.
 - **Derivatives:** **Funding & Carry** for BTC and ETH (how persistent funding has been over 30 days per venue, and the ranked cross-venue carry pairs across the major perpetual futures exchanges, with a verdict), then funding extremes and a full perp universe table (funding, open interest, basis) across roughly 230 perpetual futures markets. Each perp's detail view carries a read tagged Crowded, Squeeze risk, Leverage building or Quiet, for the 60 largest contracts by open interest.
-- **Orderflow:** per coin (BTC and ETH), a Tape or Flow view (the toggle is remembered). **Tape** shows a verdict, a liquidity heatmap, cumulative volume delta (CVD) with volume, and book & walls (top 20 levels). Alert chips flag DOM imbalance, large resting walls, thinning liquidity, block prints, volume spikes, liquidations of $250K+ (BTC) or $100K+ (ETH), and liquidation cascades. **Flow** shows a size verdict from four trade-level tests, open-interest decomposition, price impact, a volume profile, trade size buckets and liquidation stress (read at a 2% move against estimated market-wide volume).
+- **Orderflow:** per coin (BTC and ETH), a Tape or Flow view (the toggle is remembered). **Tape** shows a verdict, a liquidity heatmap, cumulative volume delta (CVD) with volume, and book & walls (top 20 levels). Alert chips flag DOM imbalance, large resting walls, thinning liquidity, block prints, volume spikes, liquidations of $250K+ (BTC) or $100K+ (ETH), and liquidation cascades. **Flow** has 1H, 4H and 24H windows (a window shows how much of it is covered while it fills) and shows a size verdict from four trade-level tests, open-interest decomposition, price impact, a volume profile, trade size buckets and liquidation stress (read at a 2% move against estimated market-wide volume).
 
 **Key concept:** **CVD** is a running total of buy volume minus sell volume. Rising CVD confirms aggressive buying; divergence between price and CVD signals exhaustion.
 
@@ -241,16 +241,56 @@ Two sub-views. **Attention vs price** plots the 40 most-mentioned tickers by men
 
 ---
 
+## MCP server for AI agents
+
+OpticAlpha publishes its market data as a free, keyless, read-only MCP server, so AI agents can query the same datasets the terminal shows. No signup, no API key. Data is delayed (options ~15 min) and is not investment advice.
+
+Endpoint: `https://mcp.opticalpha.net/mcp` (Streamable HTTP)
+
+Tools:
+
+- `list_datasets` – list the 22 public market datasets (slug and one-line description).
+- `get_dataset` – fetch one dataset by slug as JSON or Markdown. Each result carries an `as_of` UTC time, a license link and a ready-made citation.
+
+Datasets cover options flow, GEX, 13F holdings, yield curve, funding rates, Fed odds, crypto liquidations, insider and congressional trading, and more. Full list: [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt)
+
+### Add it to your client
+
+Claude Code:
+
+```
+claude mcp add --transport http opticalpha-data https://mcp.opticalpha.net/mcp
+```
+
+Cursor, VS Code, Claude Desktop (`.cursor/mcp.json` / `mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "opticalpha-data": {
+      "url": "https://mcp.opticalpha.net/mcp"
+    }
+  }
+}
+```
+
+Listed in the official MCP Registry as `net.opticalpha/opticalpha-data`.
+
+---
+
 ## Update Frequency Reference
 
 | Channel | Fastest update |
 |---|---|
 | Crypto prices | Real-time |
 | FX spot rates | Real-time |
-| Options flow | Real-time |
+| Options flow | ~5-minute poll |
 | Crypto liquidations | Real-time |
-| Perps derivatives (funding/OI) | Real-time |
-| Options overview (put/call ratio) | Real-time (session) |
+| Perps derivatives (funding/OI) | ~30-second poll |
+| Crypto orderflow (tape, book, Flow) | ~10-second poll |
+| Options overview (put/call ratio, Most Active) | ~5-minute poll (Max Pain ~15 minutes) |
+| Fed rate odds (FedWatch) | ~hourly poll |
+| Whale tape and whale leaderboard | ~5-minute poll |
 | Kalshi prediction markets | ~5-minute poll |
 | Index prices | 1-minute candles |
 | VIX | ~60 seconds |
@@ -258,11 +298,13 @@ Two sub-views. **Attention vs price** plots the 40 most-mentioned tickers by men
 | Crypto regime and context | ~5-minute recompute (history refreshed every 6 hours) |
 | Cross-venue funding carry | ~30-minute poll |
 | Treasury curve and funding conditions (Curve, Funding) | Daily data, polled every 6 hours |
-| Options screeners (0DTE/premium/earnings) | ~10-minute poll |
-| Analyst ratings | ~4-hour poll |
-| Fear & Greed | Hourly |
-| Economic calendar | Daily |
-| Crypto ETF flows | Daily |
+| Options screeners (0DTE/premium/earnings) | ~5-minute poll |
+| Market breadth, short squeeze rank, pre-market movers, confluence signals | ~5-minute poll |
+| Analyst ratings | ~3.4-hour poll |
+| Fear & Greed (stock and crypto) | ~15-minute poll |
+| Economic calendar | Daily schedule, release values ~60-second poll |
+| Crypto ETF flows | Daily data, polled every 6 hours |
+| Corporate BTC holdings | Hourly poll |
 | CFTC COT | Weekly |
 | FRED macro series | Monthly |
 | Institutional 13F | Quarterly |

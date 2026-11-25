@@ -13,7 +13,7 @@ Every channel in the OpticAlpha terminal connects directly to a primary source �
 ## Options
 
 **Options flow feed**
-Real-time unusual options activity from a dedicated options-flow data feed. Prints are classified as sweeps, blocks, or whale trades based on order routing and size. Updates via WebSocket as prints arrive.
+Near-real-time unusual options activity from a dedicated options-flow data feed. Prints are classified as sweeps, blocks, or whale trades based on order routing and size. Ingested about every 5 minutes and pushed to the terminal over the WebSocket when new prints are found.
 
 **GEX and max pain calculations**
 Derived from real-time open interest and options chain data. GEX is calculated per strike using the standard dealer gamma exposure formula: open interest × gamma × contract multiplier × spot price. Max pain is calculated from the full options chain for the nearest expiry. Refreshes continuously during market hours.
@@ -29,10 +29,10 @@ Live 1-minute candlestick data from a real-time crypto exchange feed. WebSocket,
 Constructed from open perpetual futures positions and leverage tier data across major exchanges. Liquidation clusters are calculated at each price level based on estimated margin requirements per leverage tier.
 
 **Whale alerts and cohorts**
-Large perpetual futures trades above a notional threshold appear in the Whales tab's Live Whale Tape in real time. The same tab groups large wallets into four cohorts (Mega Wallets, PnL Champions, Elite Wallets, Rising Stars) with their top positions, a Positions Leaderboard, and a per-address detail view.
+Large perpetual futures trades above a notional threshold appear in the Whales tab's Live Whale Tape, refreshed about every 5 minutes. The same tab groups large wallets into four cohorts (Mega Wallets, PnL Champions, Elite Wallets, Rising Stars) with their top positions, a Positions Leaderboard, and a per-address detail view.
 
 **Crypto Fear and Greed Index**
-Composite index combining price volatility, market momentum, social media volume, Bitcoin dominance, and Google Trends data. Updated hourly.
+Composite index combining price volatility, market momentum, social media volume, Bitcoin dominance, and Google Trends data. Polled about every 15 minutes.
 
 **Bitcoin and Ethereum spot ETF flows**
 Daily net flow data for US spot BTC/ETH ETFs. Updates daily after market close.
@@ -108,7 +108,7 @@ The Curve view's 2s10s and 3m10y spreads, and the curve snapshots at one week an
 Overnight funding rates (SOFR and repo), reserve balances and the funding tightness history, from official Federal Reserve data. Refreshed every six hours; the rate corridor and stress gauges are computed from the same series.
 
 **FOMC rate probabilities**
-Derived from Fed Funds futures pricing. Updates continuously during market hours as futures prices move.
+Derived from Fed Funds futures pricing. Polled about every hour.
 
 ---
 
@@ -118,10 +118,10 @@ Derived from Fed Funds futures pricing. Updates continuously during market hours
 Live index data for SPY, QQQ, DIA and IWM. VIX spot level updated approximately every 60 seconds.
 
 **Market movers, Hot List and Unusual Volume**
-Top gainers, losers, gap ups, and gap downs by session (pre, regular, post, overnight), a Hot List ranked from trade activity, search interest and news attention, and Unusual Volume re-ranked by relative volume. Updates continuously during market hours.
+Top gainers, losers, gap ups, and gap downs by session (pre, regular, post, overnight), a Hot List ranked from trade activity, search interest and news attention, and Unusual Volume re-ranked by relative volume. Polled about every 5 minutes during market hours.
 
 **Analyst ratings**
-Live upgrades, downgrades, and consensus data. Rating changes surface within minutes of publication.
+Live upgrades, downgrades, and consensus data. Polled about every 3.4 hours, so a rating change can take a few hours to appear.
 
 **Earnings implied vs history**
 The options-implied earnings move comes from the earnings options screener. It is compared with the median absolute post-earnings move from the terminal's own stored earnings history, and the beat rate comes from the same stored history.
