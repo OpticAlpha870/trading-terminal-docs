@@ -78,7 +78,7 @@ Live US Treasury yields across the full maturity curve (1M through 30Y). Shows t
 **FRED economic indicators**
 18 data series sourced directly from the [Federal Reserve Bank of St. Louis FRED API](https://fred.stlouisfed.org/). Each series updates on its official release schedule: daily for rates and credit spreads, weekly for claims and Fed balance-sheet data, monthly for most inflation and labor data, quarterly for GDP. The terminal pulls the latest available value on each release date automatically.
 
-The 18 series covered:
+The 18 series covered (they appear as the indicator tiles on the Economy Overview, the Rates view and the Funding & Credit view):
 
 | Series | Group | Frequency |
 |---|---|---|
@@ -101,8 +101,11 @@ The 18 series covered:
 | Financial Stress | Policy & Sentiment | Weekly |
 | Consumer Sentiment | Policy & Sentiment | Monthly |
 
+**Economy: inflation, jobs and growth**
+The Economy tab's Inflation (CPI and PCE), Labor and Growth views are built from the official US statistics releases: price and labor data from the Bureau of Labor Statistics and GDP and PCE data from the Bureau of Economic Analysis. They include the component detail behind each headline (CPI and PCE components with their contribution to inflation, payrolls with revisions, GDP contributions). The terminal checks for a new release every few minutes from shortly before to a couple of hours after each scheduled release time, and every six hours otherwise, then reloads only when the agency has published new data.
+
 **Yield curve shape**
-The Curve view's 2s10s and 3m10y spreads, and the curve snapshots at one week and one month ago, are built from daily US Treasury yields. Data is refreshed every six hours. Tenors the daily feed does not return are filled from the same official series used for the FRED indicators above.
+The Rates view's curve analysis (2s10s, 3m10y and other benchmark spreads, and the curve snapshots at one week, one month, three months and one year ago) is built from daily US Treasury yields. Data is refreshed every six hours. Tenors the daily feed does not return are filled from the same official series used for the FRED indicators above.
 
 **US funding conditions**
 Overnight funding rates (SOFR and repo), reserve balances and the funding tightness history, from official Federal Reserve data. Refreshed every six hours; the rate corridor and stress gauges are computed from the same series.

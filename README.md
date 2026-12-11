@@ -10,14 +10,14 @@ Technical reference for the [OpticAlpha](https://opticalpha.net) real-time marke
 
 ## How the terminal is organised
 
-The terminal has **17 tabs in 6 groups**. A left sidebar lists the groups and tabs (it collapses to an icon rail, shortcut `[`); on phones a bottom bar opens each group. A strip above the panes shows the tab's **sub-views** (keys `1`-`9` jump between them) and a **ticker search** that works on every tab: type a symbol, or press `/` or `Ctrl/Cmd+K`, to open that ticker's Deep Dive. Cards update in real time over one multiplexed WebSocket as new data arrives.
+The terminal has **19 tabs in 6 groups**. A left sidebar lists the groups and tabs (it collapses to an icon rail, shortcut `[`); on phones a bottom bar opens each group. A strip above the panes shows the tab's **sub-views** (keys `1`-`9` jump between them) and a **ticker search** that works on every tab: type a symbol, or press `/` or `Ctrl/Cmd+K`, to open that ticker's Deep Dive. Cards update in real time over one multiplexed WebSocket as new data arrives.
 
 | Group | Tabs |
 |---|---|
-| **Global** | Rates & FX, News, Cross-Asset Vol, Predictions |
+| **Global** | Economy, Rates & FX, News, Cross-Asset Vol, Predictions |
 | **Equities** | Signals, Overview, Movers, Earnings, Ownership |
 | **Stock** | Deep Dive |
-| **Options** | Options Overview, Flows & Screeners |
+| **Options** | Options Overview, Flows & Screeners, Trade Builder |
 | **Crypto** | Crypto, Perps, Whales |
 | **Alt Data** | Insiders & Congress, Socials |
 
@@ -27,23 +27,32 @@ Each tab has a feature page with screenshots and a recorded walkthrough at [opti
 
 ## Global
 
+### Economy
+
+Four sub-views, with the US economic calendar as a rail on the right.
+
+- **Overview:** three verdict cards (Inflation, Labor, Growth), each opening its detail view, above the FRED indicator tiles (18 indicators in five groups: Growth & Output, Inflation & Money, Labor Market, Rates & Credit, Policy & Sentiment). Every tile carries a sparkline.
+- **Inflation:** a **CPI | PCE** switch. CPI shows the headline and core trend, what is driving it (each component's contribution to year-on-year inflation, ranked), and shelter, supercore and release detail. PCE shows its own tiles and the components that are moving prices.
+- **Labor:** nonfarm payrolls with revisions, the unemployment rate, wages and the other jobs-report series, with a plain-language verdict.
+- **Growth:** real GDP with what drove it (consumption, investment, government, trade), plus the related output series.
+
+The Inflation, Labor and Growth views are built on the server from the official US statistics releases (labor and price data from the Bureau of Labor Statistics, GDP and PCE from the Bureau of Economic Analysis). They check for new data against the release calendar: every few minutes around a scheduled release and every 6 hours otherwise, so a new print appears within minutes of publication. Months that have not been published are left out.
+
+**Use case:** reading the inflation, jobs and growth picture and what each print means for Fed expectations, on release days and in between.
+
+---
+
 ### Rates & FX
 
-Four sub-views.
+Three sub-views.
 
-- **Rates & Macro:** the live US yield curve with a Treasury maturity ladder (1M to 30Y), and 18 FRED indicators across five groups. Each series shows current value, previous value, direction, and a sparkline.
-  - **Growth & Output:** Real GDP, Industrial Production
-  - **Inflation & Money:** CPI Inflation, Core PCE, M2 Money Supply, 10Y Breakeven
-  - **Labor Market:** Unemployment, Payrolls, Jobless Claims
-  - **Rates & Credit:** 10Y Yield, 2Y Yield, Fed Funds Rate, Yield Curve, HY Credit Spread
-  - **Policy & Sentiment:** Fed Assets, Reverse Repo, Financial Stress, Consumer Sentiment
-- **Curve:** the 2s10s and 3m10y spreads over about a year of daily sessions with inverted periods shaded, and today's curve against one week and one month ago. Built from daily US Treasury yields, so it runs one day behind.
-- **Funding:** US funding market conditions (SOFR, repo, reserves) with a funding tightness chart over one year, a rate corridor view and stress gauges.
+- **Rates:** live US Treasury yields by maturity (1M to 30Y), five rate tiles, and the full yield curve analysis: a curve verdict, the curve against policy with 1-week, 1-month, 3-month and 1-year comparisons, benchmark spreads (3m10y, 2s10s, 5s30s, 2s5s and the 2-5-10 butterfly) with percentile ranks, spread history with inversion periods shaded, implied rate path, a tenor heatmap and range position. Built from daily US Treasury yields, so the curve analysis runs one day behind.
+- **Funding & Credit:** a funding verdict (ample, normal, firm or tight) with sentences, a rate corridor view (IORB, SOFR, TGCR, EFFR, OBFR against the Fed target range), stress gauges, a one-year funding tightness chart, and the credit and liquidity tiles (HY credit spread, financial stress, Fed assets, reverse repo).
 - **FX:** live spot rates for 7 pairs (EURUSD, USDJPY, GBPUSD, USDCAD, AUDUSD, USDCHF, NZDUSD) with a 30-day correlation matrix, 14-day ATR volatility in pips; CFTC COT non-commercial net positioning; central bank policy rates with rate history; and an economic calendar for the 8 FX-relevant currencies.
 
 **Key concepts:**
 - **COT non-commercial:** hedge funds and large speculators. Extreme one-sided positioning signals reversal risk, not continuation.
-- **ATR as % of spot:** used for position sizing. If EURUSD ATR is 60 pips, a 120-pip target needs 2x ATR conviction.
+- **ATR in pips (14-day, simplified):** used for position sizing. If EURUSD ATR is 60 pips, a 120-pip target needs 2x ATR conviction.
 - **2s10s:** 10Y minus 2Y yield. Negative means the curve is inverted.
 
 **Use case:** macro regime identification, Fed policy context, carry-trade context, speculator positioning for reversal setups.
@@ -91,7 +100,7 @@ Implied probabilities, order book depth, and term structure for top finance-rele
 
 ### Overview
 
-A hero strip with SPY, QQQ, DIA and IWM tiles, VIX, and a Fear & Greed gauge (0-100); a sector heat map, sector strength and a market breadth histogram; and a news row with Top Stories, Hourly Insights and Market Trends.
+A hero strip with SPY, QQQ, DIA and IWM tiles, VIX, and a Fear & Greed gauge (0-100); a **Market Flow** board for each index (who is moving it, how much of the move comes from heavy volume, and what options positioning leans toward, with a plain-language verdict); a sector heat map, sector strength and a market breadth histogram; and a news row with Top Stories, Hourly Insights and Market Trends.
 
 **Use case:** start-of-day context and volatility regime check.
 
@@ -143,7 +152,7 @@ A per-ticker workspace, opened by searching any symbol from any tab. Five sub-vi
 
 **Key concepts:**
 - **GEX zero line:** the boundary between low-vol (dealers long gamma, absorb moves) and high-vol (dealers short gamma, amplify moves) regimes.
-- **Call wall / put wall:** strikes with the largest call or put gamma, which often act as resistance or support.
+- **Call wall / put wall:** the strikes with the largest positive and most negative net gamma, which often act as resistance or support.
 
 **Use case:** pre-trade research and dealer gamma positioning for a specific name.
 
@@ -165,7 +174,7 @@ Market-wide aggregate options picture, top to bottom: an Options Pulse (30-day c
 
 Three sub-views.
 
-- **Flow & Scores:** the near-real-time unusual options flow feed, ingested about every 5 minutes (sweeps, blocks, whale prints) with premium, volume and open interest, a Flow Score leaderboard, and a By ticker view. Multi-leg spreads are grouped into one card. Search by ticker or company and sort by Newest or Largest.
+- **Flow & Scores:** the near-real-time unusual options flow feed, ingested about every 5 minutes (sweeps, spreads, and BIG and WHALE prints by premium) with premium, volume and open interest, a Flow Score leaderboard, and a By ticker view. Multi-leg spreads are grouped into one card. Search by ticker or company and sort by Newest or Largest.
 - **Concentration:** volume z-score against the ticker's own 250-day history, net-premium z-score once enough sessions have been collected, and an opening-vs-closing table.
 - **Screeners:** 0DTE contracts by volume and IV rank, premium-selling puts and calls by annualized return, and earnings plays.
 
@@ -175,6 +184,14 @@ Three sub-views.
 - **Whale:** very large premium trade.
 
 **Use case:** directional signals from flow, ranking premium-selling candidates by risk-adjusted return.
+
+---
+
+### Trade Builder
+
+State a view on a ticker (lands at a price, stays between two prices, or breaks out of a range, by an expiry) and get defined-risk option trades ranked as Anchor, Sweet spot and Reach. A verdict strip shows the odds of the view, the 1-sigma range and IV rank; each trade shows its payoff chart, legs, net delta and an "if it gets there" scenario grid. Set a maximum risk to filter the ideas. It is an educational calculator, not advice.
+
+**Use case:** turning a directional or range view into a specific, capped-risk structure.
 
 ---
 
@@ -297,7 +314,8 @@ Listed in the official MCP Registry as `net.opticalpha/opticalpha-data`.
 | Yield curve | ~60 seconds |
 | Crypto regime and context | ~5-minute recompute (history refreshed every 6 hours) |
 | Cross-venue funding carry | ~30-minute poll |
-| Treasury curve and funding conditions (Curve, Funding) | Daily data, polled every 6 hours |
+| Treasury curve and funding conditions (Rates, Funding & Credit) | Daily data, polled every 6 hours |
+| Economy: CPI, PCE, jobs report, GDP | Checked every few minutes around a scheduled release, every 6 hours otherwise |
 | Options screeners (0DTE/premium/earnings) | ~5-minute poll |
 | Market breadth, short squeeze rank, pre-market movers, confluence signals | ~5-minute poll |
 | Analyst ratings | ~3.4-hour poll |
