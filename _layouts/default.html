@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="m8ayT1GiYXABrM5yr46OlejWevEmA-Blb80aQLWLR_U">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050506">
+  {% seo %}
+  <link rel="icon" type="image/webp" href="https://opticalpha.net/img/opticalpha.webp">
+  <link rel="apple-touch-icon" href="https://opticalpha.net/img/opticalpha.webp">
+  <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/docs.css' | relative_url }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "OpticAlpha",
+        "alternateName": ["OpticAlpha Terminal"],
+        "url": "https://opticalpha.net",
+        "sameAs": [
+          "https://x.com/OpticAlphaNet",
+          "https://www.linkedin.com/company/opticalpha/",
+          "https://www.instagram.com/opticalpha_official/",
+          "https://www.pinterest.com/opticalpha/",
+          "https://t.me/opticalpha",
+          "https://bsky.app/profile/opticalpha.bsky.social",
+          "https://www.youtube.com/@OpticAlpha870",
+          "https://www.tiktok.com/@opticalphateam"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "OpticAlpha Docs",
+        "url": "https://docs.opticalpha.net",
+        "publisher": { "@type": "Organization", "name": "OpticAlpha", "url": "https://opticalpha.net" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="https://opticalpha.net/img/opticalpha.webp" alt="" width="28" height="28">
+        <span>Optic<b>Alpha</b> Docs</span>
+      </a>
+      <nav aria-label="Docs">
+        {% assign links = "Glossary|/docs/glossary,FAQ|/docs/faq,Data sources|/docs/data-sources,Comparison|/docs/channel-comparison" | split: "," %}
+        {% for item in links %}{% assign link = item | split: "|" %}
+        <a href="{{ link[1] | relative_url }}"{% if page.url contains link[1] %} aria-current="page"{% endif %}>{{ link[0] }}</a>
+        {% endfor %}
+      </nav>
+      <a class="cta" href="https://opticalpha.net/terminal">Terminal</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="card">
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="https://opticalpha.net">opticalpha.net</a>
+        <a href="https://opticalpha.net/features">Features</a>
+        <a href="https://opticalpha.net/data">Data</a>
+        <a href="https://opticalpha.net/blog">Blog</a>
+        <a href="https://opticalpha.net/pricing">Pricing</a>
+        <a href="https://github.com/OpticAlpha870/trading-terminal-docs">GitHub</a>
+      </nav>
+      <p>Market data for information only. Not investment advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

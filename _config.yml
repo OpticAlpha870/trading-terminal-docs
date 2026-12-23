@@ -1,6 +1,6 @@
 theme: minima
 title: OpticAlpha Terminal Documentation
-description: "Technical reference for the OpticAlpha real-time market data terminal: 17 live tabs in 6 groups covering options flow, GEX, crypto, forex, macro, and Kalshi prediction markets."
+description: "Technical reference for the OpticAlpha real-time market data terminal: 19 live tabs in 6 groups covering options flow, GEX, crypto, forex, macro, and Kalshi prediction markets."
 url: "https://docs.opticalpha.net"
 baseurl: ""
 
@@ -30,6 +30,7 @@ defaults:
 
 plugins:
   - jekyll-sitemap
+  - jekyll-seo-tag
 
 # Explicit nav order (default is alphabetical, which buries the glossary last).
 header_pages:

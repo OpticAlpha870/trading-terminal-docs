@@ -18,6 +18,12 @@ Near-real-time unusual options activity from a dedicated options-flow data feed.
 **GEX and max pain calculations**
 Derived from real-time open interest and options chain data. GEX is calculated per strike using the standard dealer gamma exposure formula: open interest × gamma × contract multiplier × spot price. Max pain is calculated from the full options chain for the nearest expiry. Refreshes continuously during market hours.
 
+**Live GEX (SPY and QQQ)**
+Computed from the 30-day option book of each ETF and painted through the session: a new frame about every 10 seconds, with the full book re-read about every 5 minutes.
+
+**Open interest changes**
+The contracts whose open interest grew or shrank most in the last settled session, from the same options data.
+
 ---
 
 ## Crypto
@@ -135,6 +141,15 @@ Upcoming earnings dates and EPS estimates. Updates daily. Call summaries are fet
 **Analyst Target Map**
 Each analyst's latest target and track-record rank, plus an options-implied one-year price range and the implied odds of closing above the median target, computed from implied volatility. Shown when a ticker has at least six recent targets.
 
+**Company financials**
+Income statement, balance sheet, cash flow, revenue mix and analyst estimates against reported results, from a financial-statements data feed. Loaded when you open a ticker.
+
+**Short positioning**
+Short interest (a position, reported twice a month) and daily short volume (a flow), shown as two separate plots because they measure different things.
+
+**Ex-dividends, multi-day leaders and futures positioning**
+The ex-dividend calendar covers the next 10 trading days. Multi-day leaders rank companies worth $2 billion or more over 5, 20 and 60 days and year to date. Futures positioning is the weekly CFTC report by trader group.
+
 **Deep Dive report**
 The PDF is rendered from the live Deep Dive views for the ticker and cached for four hours.
 
@@ -147,6 +162,9 @@ Daily fund weights from a fund-data provider, with the latest public SEC N-PORT 
 
 **Insider trades (Form 4)**
 Sourced directly from [SEC EDGAR](https://www.sec.gov/edgar). All qualifying Form 4 filings: open market purchases and sales, minimum $100,000 notional, rolling 30-day window. No third-party data vendor. Filings surface within the SEC's own processing time, typically hours after filing.
+
+**Large stakes (13D and 13G) and planned sales (Form 144)**
+From [SEC EDGAR](https://www.sec.gov/edgar). 13D and 13G filings report holdings over 5% of a company. Form 144 is a notice of a planned sale, filed around the sell order. The Deep Dive Filings timeline lists a company's 8-K events, offerings and planned sales.
 
 **Congressional trades (STOCK Act disclosures)**
 Tracks public [STOCK Act](https://www.congress.gov/bill/112th-congress/senate-bill/2038) disclosure filings. Members of Congress have 45 days to report after the transaction date. The terminal shows the filing date, transaction date, politician name, party, chamber, ticker, transaction type, and reported amount range.
@@ -173,15 +191,18 @@ A single 0-100 stress score built from 18 markets across equities, rates, FX, co
 
 ## Public data snapshots
 
-Delayed, no-login snapshots of selected terminal datasets are published at [opticalpha.net/data](https://opticalpha.net/data). Each page has a Markdown twin (`/data/<slug>.md`) and a JSON twin (`/data/<slug>.json`) built from the same figures, so people, scripts and AI assistants can read or cite them. Current pages cover the US yield curve, Treasury yield spreads, US funding conditions, earnings implied moves, analyst rating changes, prediction market odds, crypto funding and open interest, options sector flow, and CFTC positioning. An index for AI agents is at [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt).
+Delayed, no-login snapshots of selected terminal datasets are published at [opticalpha.net/data](https://opticalpha.net/data): over 40 pages covering gamma exposure (SPY, QQQ, IWM, DIA and large single names, plus SPY and QQQ 0DTE), unusual options activity, max pain, the yield curve and funding conditions, inflation, labor and GDP, the economic calendar, insider, Congress and 13F activity, rating changes, earnings implied moves, prediction market odds, crypto funding, liquidations, ETF flows and regime, CFTC positioning and signal confluence.
+
+Each page has a Markdown twin (`/data/<slug>.md`), a JSON twin (`/data/<slug>.json`), a CSV (`/data/<slug>.csv`) and 30 days of daily key figures (`/data/<slug>/history.json`). The full list with freshness and columns is [/data/catalog.json](https://opticalpha.net/data/catalog.json), and one ticker across the public data is `/data/ticker/<TICKER>.json`. Free to use with credit and a link; no bulk resale ([terms](https://opticalpha.net/terms#public-data)). An index for AI agents is at [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt).
 
 ### MCP server for AI agents
 
-The same snapshots are available as tools on a free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server. It needs no account or API key.
+The same data is available as tools on a free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server. It needs no account or API key.
 
 - **Endpoint:** `https://mcp.opticalpha.net/mcp` (streamable HTTP, stateless JSON-RPC, no authentication)
-- **Tools:** `list_datasets` returns each dataset's slug and one-line description. `get_dataset` takes a `slug` and an optional `format` (`json`, the default, or `markdown`) and returns the figures with their "as of" time, licence and citation.
-- **Limits:** 60 requests per minute per IP. Each call reads the public `/data` snapshot, which is cached at the edge, so the terminal itself is not loaded by agents.
+- **Tools:** `get_market_brief`, `get_ticker_snapshot`, `get_gamma_levels`, `get_calendar`, `get_history`, `list_datasets`, `get_dataset`, `search`, `fetch`.
+- **Limits:** 60 requests per minute per IP. Each call reads the public `/data` snapshots, never the live terminal.
+- **Setup:** [opticalpha.net/data/mcp](https://opticalpha.net/data/mcp) covers Claude, ChatGPT, Cursor and VS Code.
 - **Discovery:** the server card is at [opticalpha.net/.well-known/mcp/server-card.json](https://opticalpha.net/.well-known/mcp/server-card.json).
 
 The data is delayed and truncated, as on the public pages. It is not a live feed and it is not investment advice.

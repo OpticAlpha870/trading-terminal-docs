@@ -28,6 +28,9 @@ Large put buying can be bullish if it is being used as a hedge by institutions t
 **How often does the options flow feed update?**
 The unusual options flow feed is ingested about every 5 minutes, then pushed to your terminal over the WebSocket as soon as new prints are found. It is near-real-time, not tick-by-tick: a large print appears within a few minutes of execution.
 
+**What is the difference between Live GEX and the Deep Dive options view?**
+Live GEX (Options group) follows SPY and QQQ through the US session, drawing price against gamma by strike as it changes. The Deep Dive Options view computes gamma exposure on demand for any ticker you search.
+
 ---
 
 ## Crypto
@@ -83,12 +86,15 @@ Open market purchases require the insider to spend their own money at current ma
 **How long do members of Congress have to disclose stock trades?**
 Under the [STOCK Act](https://www.congress.gov/bill/112th-congress/senate-bill/2038), members of Congress and their staff must report stock transactions within 45 days of the trade. Violations carry a $200 fine, which is widely considered insufficient enforcement. The terminal surfaces disclosures as they are filed publicly.
 
+**Where can I see large shareholders and planned insider sales?**
+Insiders & Congress has a **Large stakes** view (13D and 13G filings, holdings over 5%) and a **Planned sales** view (Form 144). For one company, the Deep Dive Ownership view shows its large holders and a filings timeline.
+
 ---
 
 ## Terminal
 
 **What asset classes does OpticAlpha cover?**
-The terminal covers six asset classes across 19 tabs in 6 groups (Global, Equities, Stock, Options, Crypto, Alt Data): equities (live index pricing, market movers, earnings implied-vs-historical moves, analyst ratings, 13F ownership and crowding), crypto (liquidation maps, fear and greed, ETF flows, corporate BTC holdings, and a Perps tab with funding, open interest, basis, orderflow and CVD, plus a Whales tab for large wallets), forex (7 major pairs, CFTC COT positioning, central bank rates), options (unusual flow, GEX dealer positioning, gamma squeeze radar, a Trade Builder for defined-risk option ideas), macro and economy (an Economy tab covering CPI and PCE inflation, the jobs report and GDP growth, the yield curve and funding and credit conditions, 18 FRED indicators, FOMC rate probabilities, economic calendar, a cross-asset stress score), and Kalshi prediction markets (implied probability, order book depth, term structure). Insiders & Congress (congressional trades, insider Form 4s), 13F institutional holdings, and social sentiment are also included, and a Deep Dive workspace opens full per-ticker research, analyst, options, earnings and ownership views for any symbol you search. The News tab provides market headlines and FedWatch probabilities.
+The terminal covers six asset classes across 19 tabs in 6 groups (Global, Equities, Stock, Options, Crypto, Alt Data): equities (live index pricing, market movers, earnings implied-vs-historical moves, analyst ratings, 13F ownership and crowding, company financials), crypto (liquidation maps, fear and greed, ETF flows, corporate BTC holdings, and a Perps tab with funding, open interest, basis, orderflow and CVD, plus a Whales tab for large wallets), forex (7 major pairs, CFTC COT positioning, central bank rates), options (unusual flow, GEX dealer positioning including Live GEX for SPY and QQQ, gamma squeeze radar, a Trade Builder for defined-risk option ideas), macro and economy (an Economy tab covering CPI and PCE inflation, the jobs report and GDP growth, the yield curve and funding and credit conditions, 18 FRED indicators, FOMC rate probabilities, economic calendar, a cross-asset stress score), and Kalshi prediction markets (implied probability, order book depth, term structure). Insiders & Congress (congressional trades, insider Form 4s), 13F institutional holdings, and social sentiment are also included, and a Deep Dive workspace opens full per-ticker research, analyst, options, earnings and ownership views for any symbol you search. The News tab provides market headlines and FedWatch probabilities.
 
 **Does OpticAlpha have prediction markets?**
 Yes. The Predictions tab tracks Kalshi markets for Fed rate decisions, CPI prints, BTC price bands, NFP, GDP, and other finance-relevant events: implied probability, order book depth, capital velocity, and term structure across resolution dates. Data polls roughly every 5 minutes.
@@ -103,7 +109,7 @@ Yes. The terminal is responsive down to mobile-width browsers — every tab is b
 Most channels use live WebSocket feeds that push data as it arrives. Crypto prices, FX spot rates and crypto liquidations are real-time. Options flow, screeners, breadth and movers are polled about every 5 minutes, and crypto derivatives and orderflow every 10 to 30 seconds. Index prices update on 1-minute candles. Macro indicators update on their official release schedules. Insider filings and congressional disclosures reflect [SEC](https://www.sec.gov/edgar) processing time.
 
 **Is any OpticAlpha data available without logging in?**
-Yes. Delayed snapshots of selected datasets (yield curve, Treasury yield spreads, US funding conditions, earnings implied moves, analyst rating changes, prediction market odds, crypto funding and open interest, options sector flow, CFTC positioning) are public at [opticalpha.net/data](https://opticalpha.net/data). Every page also comes as Markdown and JSON for tools and AI assistants. AI agents can also read them through a free, keyless MCP server at `https://mcp.opticalpha.net/mcp`. The live terminal needs a free trial or subscription.
+Yes. Delayed snapshots of selected datasets (gamma exposure, options activity, max pain, rates and the yield curve, inflation, labor and GDP, insider, Congress and 13F activity, crypto and more) are public at [opticalpha.net/data](https://opticalpha.net/data), each also as Markdown, JSON and CSV. AI agents can read them through a free, keyless MCP server at `https://mcp.opticalpha.net/mcp` ([setup](https://opticalpha.net/data/mcp)). The live terminal needs a free trial or subscription.
 
 ---
 

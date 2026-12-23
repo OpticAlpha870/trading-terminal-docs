@@ -188,6 +188,15 @@ A pre-scheduled trading plan set up in advance, typically when the insider does 
 **13F filing**
 Quarterly report required from institutional investment managers with over $100 million in assets under management. Shows all US equity holdings as of quarter end. Filed within 45 days of quarter end, meaning the data is 6-7 weeks stale by the time it is public. Useful for structural positioning signals, not short-term signals.
 
+**Schedule 13D and 13G**
+SEC filings by anyone who owns more than 5% of a company's shares. 13D is used when the holder may seek to influence the company, 13G is the shorter form for passive holders. Shown in the Large stakes view and the Deep Dive Ownership view.
+
+**Form 144**
+A notice that an insider or large holder plans to sell restricted or control shares. It is filed around the sell order, so it is not an early warning, and a filed notice does not prove the sale happened. Shown in the Planned sales view.
+
+**8-K**
+The report a US public company files to announce a material event between its quarterly reports. Listed on the Deep Dive Filings timeline with offerings and planned sales.
+
 **STOCK Act**
 Stop Trading on Congressional Knowledge Act. Requires members of Congress and their staff to disclose stock trades within 45 days of the transaction. Disclosures are public and tracked in the terminal.
 
