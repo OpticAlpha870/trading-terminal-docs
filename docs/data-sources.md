@@ -21,8 +21,8 @@ Derived from real-time open interest and options chain data. GEX is calculated p
 **Live GEX (SPY and QQQ)**
 Computed from the 30-day option book of each ETF and painted through the session: a new frame about every 10 seconds, with the full book re-read about every 5 minutes.
 
-**Open interest changes**
-The contracts whose open interest grew or shrank most in the last settled session, from the same options data.
+**New and closed positions**
+The contracts where open interest grew or shrank, today's estimate beside the last settled session, from the same options data.
 
 ---
 
@@ -200,7 +200,7 @@ Each page has a Markdown twin (`/data/<slug>.md`), a JSON twin (`/data/<slug>.js
 The same data is available as tools on a free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server. It needs no account or API key.
 
 - **Endpoint:** `https://mcp.opticalpha.net/mcp` (streamable HTTP, stateless JSON-RPC, no authentication)
-- **Tools:** `get_market_brief`, `get_ticker_snapshot`, `get_gamma_levels`, `get_calendar`, `get_history`, `list_datasets`, `get_dataset`, `search`, `fetch`.
+- **Tools:** `get_market_brief`, `get_ticker_snapshot`, `get_gamma_levels`, `get_options_flow`, `get_liquidation_levels`, `get_calendar`, `get_history`, `list_datasets`, `get_dataset`, `search`, `fetch`.
 - **Limits:** 60 requests per minute per IP. Each call reads the public `/data` snapshots, never the live terminal.
 - **Setup:** [opticalpha.net/data/mcp](https://opticalpha.net/data/mcp) covers Claude, ChatGPT, Cursor and VS Code.
 - **Discovery:** the server card is at [opticalpha.net/.well-known/mcp/server-card.json](https://opticalpha.net/.well-known/mcp/server-card.json).

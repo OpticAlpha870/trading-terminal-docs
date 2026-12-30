@@ -10,13 +10,13 @@ Technical reference for the [OpticAlpha](https://opticalpha.net) real-time marke
 
 ## How the terminal is organised
 
-The terminal has **19 tabs in 6 groups**. A left sidebar lists the groups and tabs (it collapses to an icon rail, shortcut `[`); on phones a bottom bar opens each group. A strip above the panes shows the tab's **sub-views** (keys `1`-`9` jump between them) and a **ticker search** that works on every tab: type a symbol, or press `/` or `Ctrl/Cmd+K`, to open that ticker's Deep Dive. Cards update in real time over one multiplexed WebSocket as new data arrives.
+The terminal has **19 tabs in 6 groups**. A left sidebar lists each group and its tabs by name (it collapses to an icon rail); on phones a bottom bar opens each group. The header shows the tab's **sub-views** (keys `1`-`9` jump between them), a **ticker search** that works on every tab (type a symbol, or press `/` or `Ctrl/Cmd+K`, to open that ticker's Deep Dive) and the **US market status**, holidays and half days included. Press `?` for the keyboard shortcuts. Cards update in real time over one multiplexed WebSocket as new data arrives.
 
 | Group | Tabs |
 |---|---|
 | **Global** | Economy, Rates & FX, News, Cross-Asset Vol, Predictions |
 | **Equities** | Signals, Markets, Earnings, Ownership |
-| **Stock** | Deep Dive |
+| **Ticker** | Deep Dive |
 | **Options** | Options Overview, Flows & Screeners, Trade Builder, Live GEX |
 | **Crypto** | Crypto, Perps, Whales |
 | **Alt Data** | Insiders & Congress, Socials |
@@ -48,7 +48,7 @@ Three sub-views.
 
 - **Rates:** live US Treasury yields by maturity (1M to 30Y), five rate tiles, and the full yield curve analysis: a curve verdict, the curve against policy with 1-week, 1-month, 3-month and 1-year comparisons, benchmark spreads (3m10y, 2s10s, 5s30s, 2s5s and the 2-5-10 butterfly) with percentile ranks, spread history with inversion periods shaded, implied rate path, a tenor heatmap and range position. Built from daily US Treasury yields, so the curve analysis runs one day behind.
 - **Funding & Credit:** a funding verdict (ample, normal, firm or tight) with sentences, a rate corridor view (IORB, SOFR, TGCR, EFFR, OBFR against the Fed target range), stress gauges, a one-year funding tightness chart, and the credit and liquidity tiles (HY credit spread, financial stress, Fed assets, reverse repo).
-- **FX:** live spot rates for 7 pairs (EURUSD, USDJPY, GBPUSD, USDCAD, AUDUSD, USDCHF, NZDUSD) with a 30-day correlation matrix, 14-day ATR volatility in pips; CFTC COT non-commercial net positioning, with a **Currencies | Futures** switch (the futures side shows weekly positions by trader group); central bank policy rates with rate history; and an economic calendar for the 8 FX-relevant currencies.
+- **FX:** live spot rates for 7 pairs (EURUSD, USDJPY, GBPUSD, USDCAD, AUDUSD, USDCHF, NZDUSD) with a 30-day correlation matrix (measured on daily moves), 14-day ATR volatility in pips; CFTC COT non-commercial net positioning; central bank policy rates with rate history; and an economic calendar for the 8 FX-relevant currencies.
 
 **Key concepts:**
 - **COT non-commercial:** hedge funds and large speculators. Extreme one-sided positioning signals reversal risk, not continuation.
@@ -93,7 +93,7 @@ Implied probabilities, order book depth, and term structure for top finance-rele
 
 Two sub-views.
 
-- **Confluence:** Signal Confluence, the tickers where several independent signal feeds line up, beside the day's rating changes.
+- **Confluence:** Signal Confluence, the tickers where several independent signal feeds line up (with chips for options flow, put/call ratio, Congress and fund activity), beside the day's rating changes.
 - **Analyst calls:** every analyst rating action (initiated, upgraded, downgraded, reiterated, price-target changes) normalized to one scale across brokers, with a per-broker Credibility badge: a rolling 90-day hit-rate grade reconciled against real price moves after each call. A **Leaderboard** view ranks individual analysts by track record; open one to see their latest calls, the distance from today's price to each target, and the history of their targets on a stock.
 
 **Use case:** cross-source conviction before sizing a position, weighting an upgrade or downgrade by how reliable that broker or analyst has been.
@@ -102,10 +102,11 @@ Two sub-views.
 
 ### Markets
 
-Three sub-views.
+Four sub-views.
 
-- **Market Flow:** SPY, QQQ, DIA and IWM tiles, VIX, a Fear & Greed gauge (0-100), and a board per index (who is moving it, how much of the move comes from heavy volume, and what options positioning leans toward, with a plain-language verdict).
+- **Market Flow:** SPY, QQQ, DIA and IWM tiles, VIX, a Fear & Greed gauge (0-100), and a board per index (who is moving it, how much of the move comes from heavy volume, and what options positioning leans toward, with a plain-language verdict and the count of stocks at a 52-week high or low), and a **Futures positioning** pane (the weekly CFTC report by trader group).
 - **Movers:** session-aware (pre, post, overnight) gainers, losers, gap ups and gap downs with unusual volume flagged, a ranked Hot List (composite of trade activity, search interest and news attention), a Conviction Radar that casts a directional vote per ticker from six independent sources, an IPO Calendar, an **Ex-dividend calendar** for the next 10 trading days, and **Multi-day leaders** over 5, 20 and 60 days and year to date.
+- **ETFs:** a screener of US funds by leverage, fee, size and yield, as a table or a chart, with each fee compared against the median.
 - **Industry and News:** an industry heat map, sector strength, market breadth, and Top Stories, Hourly Insights and Market Trends.
 
 **Use case:** start-of-day context, gap scanning for pre-market setups, finding unusual participation.
@@ -131,19 +132,19 @@ One view, built around the reporter list, which has two lenses: **Calendar** (up
 
 ---
 
-## Stock
+## Ticker
 
 ### Deep Dive
 
 A per-ticker workspace, opened by searching any symbol from any tab. Six sub-views: **Overview**, **Financials**, **Analysts**, **Options**, **Earnings**, **Ownership**. A **Download report** button builds a landscape PDF of the whole Deep Dive with takeaways first (subscribers and trials only, limited to 6 reports per hour).
 
-- **Overview:** an analyst consensus bar and valuation ruler (analyst price range and median target against price, fair value and intrinsic value) with key tiles; **Capital Flow** and **Cost Distribution**; an **Analysis** grid; a **Scorecard** against sector medians; **Quality & Dividend** scores with dividend history; **Valuation history** (the multiple against the stock's own past and its sector); **Health & Valuation Checks**; and **Supply Chain**.
-- **Financials:** headline figures and an income statement flow (Sankey), **Revenue mix**, **Growth and margins**, cash flow (including what is handed back to shareholders), **Balance sheet** (cash, debt and net debt), **Estimates vs actual**, and the full statements by period. Banks and insurers skip the cards their accounts do not report.
+- **Overview:** an analyst consensus bar and a valuation view with three estimates on one price scale (a discounted cash flow fair value, the range and median of analyst targets, and OpticAlpha's own cash flow model) with key tiles; **Capital Flow** (today and history, with 5-day and 20-day net flow as a share of value traded) and **Cost Distribution**; put/call history and company news; an **Analysis** grid; a **Scorecard** against sector medians; **Quality & Dividend** scores with dividend history; **Valuation history** (the multiple against the stock's own past and its sector); **Health & Valuation Checks**; and **Supply Chain**.
+- **Financials:** headline figures and an income statement flow (Sankey), **Revenue mix**, **Growth and margins**, cash flow (including what is handed back to shareholders), **Balance sheet** (cash, debt and net debt), **Estimates vs actual**, and the full statements by period, with a trend bar beside each line. Banks and insurers skip the cards their accounts do not report.
 - **Analysts:** a KPI row (target dispersion, stale targets, net revisions), the latest rating by firm, an event study of how the price reacted after past rating changes (shown as "collecting history" until there are enough events), and the analyst detail: **Consensus Trend** (Buy/Hold/Sell over time), the **Target Map** (every analyst's latest target against the current price, with options-implied one-year odds), **Top Analysts** ranked by track record, and recent rating activity.
-- **Options:** on-demand GEX (gamma exposure) analysis: **Price & Gamma Positioning** (candles with strike-aligned GEX, DEX and open-interest panels and key levels such as call wall, put wall and zero gamma), a **Gamma Squeeze** radar, an **IV Profile**, implied against realised volatility over time, **Volatility & expected move** (IV smile, IV rank, max pain), and **Expiration %**.
+- **Options:** on-demand GEX (gamma exposure) analysis: **Price & Gamma Positioning** (candles with strike-aligned GEX, DEX, open-interest, volume, vega and theta panels and key levels such as call wall, put wall and zero gamma), a **Gamma Squeeze** radar, an **IV Profile**, implied against realised volatility over time, **Volatility & expected move** (IV smile, IV rank, max pain), and **Expiration %**.
 - **Earnings:** an earnings strip with every past post-earnings move against the options-implied band for the next report (implied move, median realized move, ratio, drift after a beat, beat rate), "bet vs result" rows for each past report, the implied-volatility cycle around past reports, and the AI call summary with a quarter selector.
-- **Ownership:** a verdict band with headline tiles, one "Who moved it" table (current conviction holders and the quarter's largest moves per fund), top-fund activity, "held alongside" chips (same funds, similar size), an ownership network graph, **Large holders** (13D and 13G filers over 5%), a **Filings timeline** (8-K events, offerings, planned sales), **Short positioning** (short interest and daily short volume), and the **ETFs holding** the stock.
-- **ETFs:** a fund gets its own set: **Overview** (a "Fund read" verdict first, then price with 50/200-day averages (and a comparison view against its largest holdings), returns, contributors, earnings inside the fund, IV vs HV, and price against the model fair value of what the fund holds), **Holdings** (daily fund weights, with the latest public SEC N-PORT filing as the fallback for funds without them; a verdict, a treemap, concentration, sector and country exposure), **Options**, and **Ownership** (the 13F institutions holding the fund, and whether they are adding or leaving, laid out like the stock Ownership view).
+- **Ownership:** a verdict band with headline tiles, one "Who moved it" table (current conviction holders and the quarter's largest moves per fund), top-fund activity, "held alongside" chips (same funds, similar size), an ownership network graph, **Large holders** (13D and 13G filers over 5%), a **Filings timeline** (8-K events, offerings, planned sales), **Short positioning** (short interest, and daily short volume against its monthly level), and the **ETFs holding** the stock.
+- **ETFs:** a fund gets its own set: **Overview** (a "Fund read" verdict first, then price with 50/200-day averages (and a comparison view against its largest holdings), returns, contributors, assets over time, overlap with another fund, earnings inside the fund, IV vs HV, and price against the model fair value of what the fund holds), **Holdings** (daily fund weights, with the latest public SEC N-PORT filing as the fallback for funds without them; a verdict, a treemap, concentration, sector and country exposure), **Options**, and **Ownership** (the 13F institutions holding the fund, and whether they are adding or leaving, laid out like the stock Ownership view).
 
 **Key concepts:**
 - **GEX zero line:** the boundary between low-vol (dealers long gamma, absorb moves) and high-vol (dealers short gamma, amplify moves) regimes.
@@ -157,7 +158,7 @@ A per-ticker workspace, opened by searching any symbol from any tab. Six sub-vie
 
 ### Options Overview
 
-Market-wide aggregate options picture, top to bottom: an Options Pulse (30-day call/put ratio), a Sector Flow Rollup, Max Pain & Positioning for SPY, QQQ, and DIA by nearest expiry, Most Active Options by notional with put/call breakdown, and **Open interest changes** (the contracts whose open interest grew or shrank most in the last settled session).
+Market-wide aggregate options picture, top to bottom: an Options Pulse (30-day call/put ratio), a Sector Flow Rollup, Max Pain & Positioning for SPY, QQQ, and DIA by nearest expiry, Most Active Options by notional with put/call breakdown and IV change, and **New and closed positions** (the contracts where positions were opened or closed, today's estimate beside the settled figure, with premium and side).
 
 **Key concept:** **max pain** is the strike where most contracts expire worthless, a price gravity point near expiry.
 
@@ -264,6 +265,24 @@ Two sub-views. **Attention vs price** plots the 40 most-mentioned tickers by men
 
 ---
 
+## Discord
+
+The community server is at [discord.gg/uJgcg5d6CE](https://discord.gg/uJgcg5d6CE). Public channels are free to join:
+
+| Channel | What is posted |
+|---|---|
+| `#announcements`, `#whats-new` | Blog posts, videos and product news |
+| `#market-pulse` | Market updates through the day and breaking news |
+| `#alerts` | Rule-based market alerts |
+| `#calendar` | US releases due today and the latest results, on weekdays |
+| `#charts` | One terminal chart a day |
+| `#filings` | New insider trades, group buying and Congress trades, on weekdays |
+| `#news-wire` | Headlines from CoinDesk, the SEC and the Federal Reserve |
+
+Pro and trial members also get [private Pro channels](https://opticalpha.net/pricing#discord). Connect your Discord account on the terminal's account page to receive the role. Nothing posted there is financial advice.
+
+---
+
 ## MCP server for AI agents
 
 OpticAlpha publishes its market data as a free, keyless, read-only MCP server, so AI agents can query the same datasets the terminal shows. No signup, no API key. Data is delayed (options ~15 min) and is not investment advice.
@@ -277,12 +296,14 @@ Tools:
 | `get_market_brief` | Key figures from about ten datasets in one call: all markets, options, crypto or the economy |
 | `get_ticker_snapshot` | Insider trades, rating changes, Congress trades, 13F changes, gamma levels and rankings for one ticker, and what is not covered |
 | `get_gamma_levels` | Net GEX, zero gamma, walls, max pain and expected move; SPY and QQQ also have a 0DTE scope (30 minutes delayed) |
+| `get_options_flow` | Premium of the large and unusual option prints of the latest session for one ticker (bullish, bearish, net, calls, puts), top contracts and earlier sessions |
+| `get_liquidation_levels` | Bitcoin or Ether: the nearest estimated liquidation cluster above and below the price, 1-hour and 24-hour totals, recent events |
 | `get_calendar` | US economic calendar, next Fed meeting, CPI and jobs report, the week's ranked earnings |
 | `get_history` | Up to 30 days of daily key figures for one dataset |
 | `list_datasets`, `get_dataset` | Every dataset with freshness and columns, then any one in full |
 | `search`, `fetch` | Find and read datasets, glossary terms and feature pages |
 
-Every result carries the time its data describes, a licence and a ready-made citation. Limit: 60 requests a minute per IP. Use is free with credit and a link, including in AI answers; bulk resale is not allowed ([public data terms](https://opticalpha.net/terms#public-data)). Setup for each client: [opticalpha.net/data/mcp](https://opticalpha.net/data/mcp). Index for agents: [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt)
+Every result carries the time its data describes, a source block with the credit and licence, and a ready-made citation. Limit: 60 requests a minute per IP. Use is free with credit and a link, including in AI answers; bulk resale is not allowed ([public data terms](https://opticalpha.net/terms#public-data)). Setup for each client: [opticalpha.net/data/mcp](https://opticalpha.net/data/mcp). Index for agents: [opticalpha.net/llms.txt](https://opticalpha.net/llms.txt)
 
 ### Add it to your client
 
@@ -378,6 +399,7 @@ Listed in the official MCP Registry as `net.opticalpha/opticalpha-data`.
 - LinkedIn: [linkedin.com/company/opticalpha](https://www.linkedin.com/company/opticalpha)
 - Instagram: [@opticalpha_official](https://www.instagram.com/opticalpha_official/)
 - Pinterest: [pinterest.com/opticalpha](https://www.pinterest.com/opticalpha/)
+- Discord: [discord.gg/uJgcg5d6CE](https://discord.gg/uJgcg5d6CE)
 - Telegram: [t.me/opticalpha](https://t.me/opticalpha)
 - YouTube: [@OpticAlpha870](https://www.youtube.com/@OpticAlpha870)
 - TikTok: [@opticalphateam](https://www.tiktok.com/@opticalphateam)
