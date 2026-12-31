@@ -99,6 +99,15 @@ The terminal covers six asset classes across 19 tabs in 6 groups (Global, Equiti
 **Is there an OpticAlpha Discord?**
 Yes: [discord.gg/uJgcg5d6CE](https://discord.gg/uJgcg5d6CE). The public channels carry market updates, alerts, the day's economic releases, a daily chart, filings and news headlines. Pro and trial members also get [private Pro channels](https://opticalpha.net/pricing#discord) after connecting Discord on the account page.
 
+**Is there a partner or affiliate program?**
+Yes. Creators and publishers can apply to the [Partner Program](https://opticalpha.net/partners): a commission for each subscriber they bring, 20% of what that subscriber pays in the first 12 months, and free Pro access while they are an active partner. Their audience gets 30% off the first 3 months of the monthly plan. Codes work only after approval, and partners must disclose the partnership.
+
+**Can I refer a friend?**
+Yes, if you are on the monthly plan. Your friend's second month is free, and you get a $15 account credit once their first payment clears ([referral program](https://opticalpha.net/referral)). Annual plans are not part of it.
+
+**I am new to options. Where do I start?**
+With the free course, [Read the options market in six lessons](https://opticalpha.net/learn). It is interactive, takes about 30 minutes and needs no account.
+
 **Can an AI assistant use OpticAlpha data?**
 Yes, through the free MCP server at `https://mcp.opticalpha.net/mcp`. No account or key is needed. It serves delayed public snapshots, including gamma levels, options flow, crypto liquidation levels, the calendar and the public datasets ([setup](https://opticalpha.net/data/mcp)).
 

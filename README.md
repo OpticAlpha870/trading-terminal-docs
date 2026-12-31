@@ -278,8 +278,29 @@ The community server is at [discord.gg/uJgcg5d6CE](https://discord.gg/uJgcg5d6CE
 | `#charts` | One terminal chart a day |
 | `#filings` | New insider trades, group buying and Congress trades, on weekdays |
 | `#news-wire` | Headlines from CoinDesk, the SEC and the Federal Reserve |
+| `#partner-program` | How the Partner Program works, with the guide |
 
 Pro and trial members also get [private Pro channels](https://opticalpha.net/pricing#discord). Connect your Discord account on the terminal's account page to receive the role. Nothing posted there is financial advice.
+
+---
+
+## Free options course
+
+[Read the options market in six lessons](https://opticalpha.net/learn): calls and puts, expected move, dealers and gamma, walls and max pain, reading a large trade, and all of it on one stock. Interactive, about 30 minutes in total, no account needed. Education only, not advice.
+
+---
+
+## Partner Program
+
+For creators and publishers with an audience that follows markets. Apply by email; your code and link work once we approve you.
+
+- **You earn** $5 for each monthly subscriber or $20 for each annual subscriber you bring, plus 20% of what they pay in their first 12 months.
+- **Your audience gets** 30% off the first 3 months of the monthly plan, on top of the 14-day free trial. There is no discount on the annual plan.
+- **You also get** free Pro access while you are an active partner.
+
+Partners must disclose the partnership whenever they promote OpticAlpha. Full terms, payouts and how to apply: [opticalpha.net/partners](https://opticalpha.net/partners). Guide: [PDF](https://opticalpha.net/partner-guide.pdf).
+
+**Subscribers who want to invite a friend** use the [referral program](https://opticalpha.net/referral) instead: on the monthly plan, your friend's second month is free and you get a $15 account credit once their first payment clears.
 
 ---
 
@@ -392,6 +413,9 @@ Listed in the official MCP Registry as `net.opticalpha/opticalpha-data`.
 - Features: [opticalpha.net/features](https://opticalpha.net/features)
 - Public data: [opticalpha.net/data](https://opticalpha.net/data) (delayed snapshots, with Markdown and JSON twins)
 - MCP server for AI agents: `https://mcp.opticalpha.net/mcp` (free, keyless, read-only; see [data sources](docs/data-sources.md#public-data-snapshots))
+- Free options course: [opticalpha.net/learn](https://opticalpha.net/learn)
+- Partner Program: [opticalpha.net/partners](https://opticalpha.net/partners)
+- Refer a friend: [opticalpha.net/referral](https://opticalpha.net/referral)
 - Blog: [opticalpha.net/blog](https://opticalpha.net/blog)
 - Videos: [opticalpha.net/videos](https://opticalpha.net/videos) (narrated terminal walkthroughs with chapters and transcripts)
 - X: [@OpticAlphaNet](https://x.com/OpticAlphaNet)
